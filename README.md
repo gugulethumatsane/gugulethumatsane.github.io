@@ -1,27 +1,43 @@
-<div align="center" font-size=14px >Gugulethu Matsane · Portfolio </div>
-*I turn data into insight, and insight into web apps people use.*
+<h1 align="center">Gugulethu Matsane · Portfolio</h1>
 
-Data scientist and web developer based in Johannesburg, South Africa 🇿🇦 <b>Founder of BL∧CKTECH and Co-Founder of Wigify<b>
+<p align="center"><i>I turn data into insight, and insight into web apps people use.</i></p>
 
-🔗 Live site: gugulethumatsane.github.io
+<p align="center">
+Data scientist and web developer based in Johannesburg, South Africa 🇿🇦<br>
+<b>Founder of BL∧CKTECH and Co-Founder of Wigify</b>
+</p>
 
-<div align="center" font-size=14px color="light-red" >About</div>
+<p align="center">
+🔗 <b>Live site:</b> <a href="https://gugulethumatsane.github.io">gugulethumatsane.github.io</a>
+</p>
+
+---
+
+<h2 align="center">About</h2>
+
 I work across two skill sets in one workflow. I clean, analyse and model data, then build the web apps and dashboards that put the results in people's hands.
-	
-10+	    projects built
-2 yrs 	working with Python & Java
-1 yr  	working with React
-1M+   	rows of data
 
-<div align="center" font-size=14px color="light-red" >Skills</div>
-Core stack: Python · React · JavaScript · SQL
+<div align="center">
 
-Data Science : Python | pandas | NumPy | SQL | Matplotlib | Machine Learning	
-Web Development	: HTML & CSS | JavaScript | React | REST APIs | 	Git & GitHub | Deployment & responsive design
-CRM & Tools : Salesforce | Excel
+| 10+ | 2 yrs | 1 yr | 1M+ |
 
-<div align="center" font-size=14px color="light-red" >Contact</div>
-Email: nonhlanhlagugulethu14@gmail.com
-LinkedIn: linkedin.com/in/gugulethu-matsane
-GitHub: @gugulethumatsane
-Business: BlackTech
+| projects built | working with Python & Java | working with React | rows of data |
+
+</div>
+
+<h2 align="center">Skills</h2>
+
+**Core stack:** Python · React · JavaScript · SQL
+
+| Area | Tools |
+|---|---|
+| **Data Science** | Python · pandas · NumPy · SQL · Matplotlib · Machine Learning |
+| **Web Development** | HTML & CSS · JavaScript · React · REST APIs · Git & GitHub · Deployment & responsive design |
+| **CRM & Tools** | Salesforce · Excel |
+
+<h2 align="center">Contact</h2>
+
+- 📧 **Email:** [nonhlanhlagugulethu14@gmail.com](mailto:nonhlanhlagugulethu14@gmail.com)
+- 💼 **LinkedIn:** [linkedin.com/in/gugulethu-matsane](https://linkedin.com/in/gugulethu-matsane)
+- 🐙 **GitHub:** [@gugulethumatsane](https://github.com/gugulethumatsane)
+- 🏢 **Business:** BL∧CKTECH
