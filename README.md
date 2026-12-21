@@ -1,4 +1,4 @@
-*Gugulethu Matsane · Portfolio*
+<div align="center">Gugulethu Matsane · Portfolio </div>
 
 I turn data into insight, and insight into web apps people use.
 
