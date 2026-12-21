@@ -32,7 +32,7 @@ I work across two skill sets in one workflow. I clean, analyse and model data, t
 | Area | Tools |
 |---|---|
 | **Data Science** | Python · pandas · NumPy · SQL · Matplotlib · Machine Learning |
-| **Web Development** | HTML & CSS · JavaScript · React · REST APIs · Git & GitHub · Deployment & responsive design |
+| **Web Development** |  CSS · JavaScript · React · REST APIs · Git & GitHub · Deployment & responsive design |
 | **CRM & Tools** | Salesforce · Excel |
 
 <h2 align="center">Contact</h2>
