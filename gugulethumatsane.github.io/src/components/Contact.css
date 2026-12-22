@@ -1,0 +1,16 @@
+/* Email & phone cards in the Contact section */
+.contact__details {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  margin: 30px auto 0; max-width: 760px;
+}
+.contact__item {
+  font: inherit; color: var(--text); cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line);
+  transition: border-color .2s;
+}
+.contact__item:hover { border-color: var(--blue-bright); }
+.contact__label { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.contact__value { font-weight: 500; word-break: break-all; }
+.contact__copy { font-size: .8rem; font-weight: 600; color: var(--blue-bright); white-space: nowrap; }
