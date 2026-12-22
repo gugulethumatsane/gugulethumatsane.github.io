@@ -2,6 +2,7 @@ export const profile = {
   name: "Gugulethu Matsane",
   shortName: "Gugulethu N Matsane",
   role: "Data Scientist & Web Developer",
+  phone: "+27 78 504 5340",
   location: "Johannesburg, RSA",
   badge: "Available for work · Johannesburg, RSA",
   headline: ["I turn data into insight.", "Insight into web apps."],
