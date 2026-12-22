@@ -16,13 +16,6 @@ export default function Contact() {
         </div>
         <p className="badge badge--center"><span className="badge__dot" />Available · based in {profile.location}</p>
 
-        <a href={profile.blacktech} className="biz" target="_blank" rel="noreferrer">
-          <div>
-            <div className="biz__name">BL∧CKTECH</div>
-            <div className="biz__sub">My business: see what we do</div>
-          </div>
-          <span className="biz__arrow">→</span>
-        </a>
       </div>
     </section>
   );
