@@ -1,73 +1,64 @@
 export const profile = {
   name: "Gugulethu Matsane",
-  shortName: "Gugulethu N Matsane",
-  role: "Data Scientist & Web Developer",
-  phone: "+27 78 504 5340",
-  location: "Johannesburg, RSA",
-  badge: "Available for work · Johannesburg, RSA",
-  headline: ["I turn data into insight.", "Insight into web apps."],
-  intro:
-    "Hey! I am Gugulethu N Matsane , I am passionate about using data to solve real-world problems and creating web applications that make information accessible and actionable.",
+  wordmark: "GUGULETHU.",
+  tagline: "GUGULETHU MATSANE / 2026",
   email: "nonhlanhlagugulethu14@gmail.com",
+  phone: "+27 78 504 5340",
   github: "https://github.com/gugulethumatsane",
   linkedin: "https://linkedin.com/in/gugulethu-matsane",
+  location: "Johannesburg, RSA",
+};
+
+export const intro = {
+  label: "INTRODUCTION",
+  headline: "Building technology that solves real problems.",
+  text:
+    "I'm Gugulethu, an aspiring software developer exploring the intersection of software, artificial intelligence and business technology.",
+  focus: ["Software Development", "Artificial Intelligence", "Data & Systems"],
+  cta: "VIEW MY WORK ↓",
 };
 
 export const about = {
-  heading: "Two skill sets, one workflow",
   paragraphs: [
-    "I found about coding in 2023 and I was fascinated by the idea of creating something from scratch. I started learning Python and JavaScript, and quickly realized that I could use these skills to analyze data and build web applications. In end of 2024 i dedicded to take this coding interst further then in 2025 I decided to pursue a career in data science and web development, and I have been learning and building ever since.",
-    "Most data work ends in a notebook nobody opens again. I take it further. I clean and model the data, then build a web app or dashboard so the people who need the answer can use it.",
+    "I'm Gugulethu Matsane, an aspiring software developer with an interest in artificial intelligence, data and technology-driven solutions.",
+    "My curiosity lies in understanding how things work, identifying problems and exploring ways technology can make processes simpler, smarter and more efficient. With an academic background in Physics, Mathematics and Computer Science, I've developed an analytical approach to problem-solving and an appreciation for logical thinking.",
+    "My experience extends beyond academics. I've worked with CRM systems, supported stakeholders through Salesforce, explored data analytics and developed software projects using technologies such as React, JavaScript and Firebase.",
+    "I'm particularly interested in the intersection of software development, AI and business technology. I enjoy experimenting with new tools, learning through practical projects and turning ideas into functional solutions.",
+    "I'm currently expanding my technical skills, exploring AI-powered applications and working towards becoming a developer who creates technology with real-world value.",
   ],
+  signoff: "Always curious. Always learning. Always building.",
   stats: [
     { value: "10+", label: "total projects built" },
-    { value: "2 yrs", label: "working with Python & Java" },
+    { value: "2 yrs", label: "working with Python" },
     { value: "1 yr", label: "working with React" },
     { value: "1M+", label: "rows of data" },
   ],
 };
 
-export const skills = {
-  core: ["Python", "React", "JavaScript", "SQL"],
-  groups: [
-    { title: "Data Science", items: ["Python", "pandas", "NumPy", "SQL", "Matplotlib", "Machine Learning"] },
-    { title: "Web Development", items: ["HTML", "CSS", "JavaScript", "React", "REST APIs", "Git & GitHub", "Deployment", "Responsive design"] },
-    { title: "CRM & Tools", items: ["Salesforce", "Excel"] },
-  ],
-};
-
 export const featured = {
   name: "Wigify",
-  badge: "Live business website",
-  description: "Wigify is multi-vendor macketplace where vendor can sell and display wigs . The data was analysed in a way to pre scams as they are mutlipe in the hair business and ideinty the best selling vendors and wigs based on machine of vendor score using the basics of machine leraning and data science. The website was built using React and Tailwind CSS.", 
-  stack: ["React", "JavaScript", "CSS"],
-  url: "https://www.wigify.com", 
-  image: "wigify.png", 
+  badge: "LIVE BUSINESS · CO-FOUNDER",
+  description:
+    "Wigify is a multi-vendor marketplace where vendors can display and sell wigs. I analysed the marketplace data to help prevent scams, which are common in the hair business, and used the basics of data science and machine learning to score vendors and identify the best-selling vendors and wigs. The website was built with React and Tailwind CSS.",
+  stack: ["React", "Tailwind CSS", "Data Science", "Machine Learning"],
+  url: "https://www.wigify.com",
+  image: "/wigify.png",
 };
 
+export const work = [
+  { title: "FoodGo",        meta: ["Web application", "React", "Firebase"], image: "", link: "" },
+  { title: "AI Automation", meta: ["Automation", "AI", "APIs"],             image: "", link: "" },
+  { title: "Data Projects", meta: ["Python", "Analytics", "SQL"],           image: "", link: "" },
+  { title: "CRM Systems",   meta: ["Salesforce", "Business Systems"],       image: "", link: "" },
+];
 
-export const projects = [
-  {
-    type: "both",
-    title: "[Project name]",
-    description: "[One or two sentences: the problem, what you did, the result.]",
-    stack: ["Python", "pandas", "React"],
-    code: "https://github.com/gugulethumatsane/REPO",
-    demo: "#",
-  },
-  {
-    type: "ds",
-    title: "[Project name]",
-    description: "[One or two sentences: the dataset, the analysis or model, what you found.]",
-    stack: ["Python", "NumPy", "Matplotlib", "ML"],
-    code: "https://github.com/gugulethumatsane/REPO",
-  },
-  {
-    type: "web",
-    title: "[Project name]",
-    description: "[One or two sentences: what the site or app does and who it's for.]",
-    stack: ["HTML", "CSS", "JavaScript", "React"],
-    code: "https://github.com/gugulethumatsane/REPO",
-    demo: "#",
-  },
+export const skills = [
+  "Python", "pandas", "NumPy", "SQL", "Matplotlib", "Machine Learning",
+  "HTML", "CSS", "JavaScript", "React", "REST APIs", "Git & GitHub",
+  "Deployment", "Responsive design", "Salesforce", "Excel", "AI tools",
+];
+
+export const experience = [
+  { period: "[Year – Year]", title: "[Qualification or role]", place: "[Institution or company]", note: "[Current status or one line about it]" },
+  { period: "[Year – Year]", title: "[Qualification or role]", place: "[Institution or company]", note: "[One line about it]" },
 ];
