@@ -1,69 +1,51 @@
 import { useEffect, useRef } from "react";
-import { profile } from "../data.js";
+import { intro } from "../data.js";
 
-export default function Hero() {
+// Background video, with the fix that makes it autoplay on phones
+function HeroVideo() {
   const base = import.meta.env.BASE_URL;
-  const videoRef = useRef(null);
+  const ref = useRef(null);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    // Phones only autoplay videos that are muted. React doesn't always write
-    // the "muted" attribute into the page, so set it here as well.
-    video.muted = true;
-    video.defaultMuted = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-
-    const tryPlay = () => video.play().catch(() => {});
-    tryPlay();
-
-    // If the phone still blocked autoplay (e.g. Low Power Mode),
-    // start the video on the visitor's first tap or scroll.
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    const play = () => v.play().catch(() => {});
+    play();
+    // If the phone blocked autoplay, start on the first tap or scroll
     const events = ["touchstart", "click", "scroll"];
-    const onFirstTouch = () => {
-      tryPlay();
-      events.forEach((e) => window.removeEventListener(e, onFirstTouch));
-    };
-    events.forEach((e) => window.addEventListener(e, onFirstTouch, { passive: true }));
-    return () => events.forEach((e) => window.removeEventListener(e, onFirstTouch));
+    const once = () => { play(); events.forEach((e) => window.removeEventListener(e, once)); };
+    events.forEach((e) => window.addEventListener(e, once, { passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, once));
   }, []);
 
   return (
-    <header className="hero" id="top">
-      <video
-        ref={videoRef}
-        className="hero__video"
-        poster={`${base}hero-poster.jpg`}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        disablePictureInPicture
-        aria-hidden="true"
-      >
-        <source src={`${base}hero.mp4`} type="video/mp4" />
-      </video>
-      <div className="hero__overlay" />
+    <video ref={ref} className="intro__video" poster={`${base}hero-poster.jpg`}
+      autoPlay muted loop playsInline preload="auto" aria-hidden="true">
+      <source src={`${base}hero.mp4`} type="video/mp4" />
+    </video>
+  );
+}
 
-      <div className="wrap hero__content">
-        <p className="badge"><span className="badge__dot" />{profile.badge}</p>
-        <h1 className="hero__title">
-          {profile.headline.map((line) => (
-            <span key={line}>{line}</span>
+export default function Hero() {
+  return (
+    <header id="top" className="intro">
+      <HeroVideo />
+      <div className="intro__overlay" />
+      <div className="wrap intro__content">
+        <p className="mono label">{intro.label}</p>
+        <h1 className="intro__headline">{intro.headline}</h1>
+        <p className="intro__text">{intro.text}</p>
+        <ul className="focus">
+          {intro.focus.map((f, i) => (
+            <li key={f}><span className="mono">0{i + 1}</span>{f}</li>
           ))}
-        </h1>
-        <p className="hero__lead">{profile.intro}</p>
-        <div className="btns">
-          <a href="#projects" className="btn btn--primary">See My Work</a>
-          <a href="#contact" className="btn btn--ghost">Let's Talk</a>
-        </div>
+        </ul>
+        <a href="#work" className="mono cta">[ {intro.cta} ]</a>
       </div>
-
-      <a href="#about" className="hero__scroll" aria-label="Scroll down"><span /></a>
     </header>
   );
 }
