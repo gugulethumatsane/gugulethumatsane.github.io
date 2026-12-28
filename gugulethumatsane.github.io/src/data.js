@@ -35,8 +35,33 @@ export const about = {
   ],
 };
 
-// Shown as the large first item in "02 / SELECTED WORK".
-// image: upload wigify.png to the /public folder.
+export const experience = [
+  {
+    period: "2023 – 2026",
+    title: "BSc studies: Physics, Mathematics & Computer Science",
+    place: "University of the Western Cape",
+    note: "Interdisciplinary studies involving mathematics, computational thinking, scientific problem-solving and programming. One module remains outstanding; the degree has not yet been completed.",
+  },
+  {
+    period: "2024 – 2025",
+    title: "Salesforce CRM Trainee",
+    place: "African Astronomical Society (AfAS) / SAAO",
+    note: "Supported CRM administration, organised 400+ stakeholder records and assisted with Salesforce configuration, data quality and staff support.",
+  },
+  {
+    period: "2026",
+    title: "Student Mentor – CHIETA Mentorship Programme",
+    place: "University of the Western Cape",
+    note: "Mentored second-year students, explained technical concepts and supported structured problem-solving and independent learning.",
+  },
+  {
+    period: "2025",
+    title: "Data Analytics Certificate",
+    place: "UCT via GetSmarter",
+    note: "Training in SQL, data cleaning, analysis, visualisation and communicating data-driven insights.",
+  },
+];
+
 export const featured = {
   name: "Wigify",
   badge: "LIVE BUSINESS · CO-FOUNDER",
@@ -47,8 +72,6 @@ export const featured = {
   image: "/wigify.png",
 };
 
-// image: put a screenshot of YOUR project in the /public folder and write its name here,
-// e.g. image: "/foodgo.png". Leave it "" to show a placeholder.
 export const work = [
   { title: "FoodGo",        meta: ["Web application", "React", "Firebase"], image: "", link: "" },
   { title: "AI Automation", meta: ["Automation", "AI", "APIs"],             image: "", link: "" },
@@ -60,10 +83,4 @@ export const skills = [
   "Python", "pandas", "NumPy", "SQL", "Matplotlib", "Machine Learning",
   "HTML", "CSS", "JavaScript", "React", "REST APIs", "Git & GitHub",
   "Deployment", "Responsive design", "Salesforce", "Excel", "AI tools",
-];
-
-// EDIT: your actual experience, qualifications and current academic status
-export const experience = [
-  { period: "[Year – Year]", title: "[Qualification or role]", place: "[Institution or company]", note: "[Current status or one line about it]" },
-  { period: "[Year – Year]", title: "[Qualification or role]", place: "[Institution or company]", note: "[One line about it]" },
 ];
