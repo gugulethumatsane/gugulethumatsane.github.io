@@ -12,15 +12,13 @@ export default function App() {
       <Nav />
       <Hero />
       <main>
-        <About />
-        <Skills />
-        <Featured />
-        <Projects />
-        <Contact />
+        <About />      
+        <Projects />   
+        <Skills />      
+        <Experience />  
+        <Contact />     
       </main>
-      <footer className="footer">
-        <div className="wrap">© {new Date().getFullYear()} Gugulethu Matsane · Johannesburg, RSA</div>
-      </footer>
+      <Footer />
     </>
   );
 }
