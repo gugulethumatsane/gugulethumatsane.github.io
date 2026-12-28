@@ -13,7 +13,7 @@ export const intro = {
   label: "INTRODUCTION",
   headline: "Building technology that solves real problems.",
   text:
-    "I'm Gugulethu, an aspiring software developer exploring the intersection of software, artificial intelligence and business technology.",
+    "I'm Gugulethu N Matsane, an aspiring software developer exploring the intersection of software, artificial intelligence and business technology.",
   focus: ["Software Development", "Artificial Intelligence", "Data & Systems"],
   cta: "VIEW MY WORK ↓",
 };
@@ -38,7 +38,7 @@ export const about = {
 export const experience = [
   {
     period: "2023 – 2026",
-    title: "BSc studies: Physics, Mathematics & Computer Science",
+    title: "BSc Physics with Computer Science",
     place: "University of the Western Cape",
     note: "Interdisciplinary studies involving mathematics, computational thinking, scientific problem-solving and programming. One module remains outstanding; the degree has not yet been completed.",
   },
