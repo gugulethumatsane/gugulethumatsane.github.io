@@ -35,6 +35,8 @@ export const about = {
   ],
 };
 
+// Shown as the large first item in "02 / SELECTED WORK".
+// image: upload wigify.png to the /public folder.
 export const featured = {
   name: "Wigify",
   badge: "LIVE BUSINESS · CO-FOUNDER",
@@ -45,6 +47,8 @@ export const featured = {
   image: "/wigify.png",
 };
 
+// image: put a screenshot of YOUR project in the /public folder and write its name here,
+// e.g. image: "/foodgo.png". Leave it "" to show a placeholder.
 export const work = [
   { title: "FoodGo",        meta: ["Web application", "React", "Firebase"], image: "", link: "" },
   { title: "AI Automation", meta: ["Automation", "AI", "APIs"],             image: "", link: "" },
@@ -58,6 +62,7 @@ export const skills = [
   "Deployment", "Responsive design", "Salesforce", "Excel", "AI tools",
 ];
 
+// EDIT: your actual experience, qualifications and current academic status
 export const experience = [
   { period: "[Year – Year]", title: "[Qualification or role]", place: "[Institution or company]", note: "[Current status or one line about it]" },
   { period: "[Year – Year]", title: "[Qualification or role]", place: "[Institution or company]", note: "[One line about it]" },
