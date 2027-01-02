@@ -1,35 +1,51 @@
-import { profile } from "../data.js";
+import { useEffect, useRef } from "react";
+import { intro } from "../data.js";
+
+// Background video, with the fix that makes it autoplay on phones
+function HeroVideo() {
+  const base = import.meta.env.BASE_URL;
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    const play = () => v.play().catch(() => {});
+    play();
+    // If the phone blocked autoplay, start on the first tap or scroll
+    const events = ["touchstart", "click", "scroll"];
+    const once = () => { play(); events.forEach((e) => window.removeEventListener(e, once)); };
+    events.forEach((e) => window.addEventListener(e, once, { passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, once));
+  }, []);
+
+  return (
+    <video ref={ref} className="intro__video" poster={`${base}hero-poster.jpg`}
+      autoPlay muted loop playsInline preload="auto" aria-hidden="true">
+      <source src={`${base}hero.mp4`} type="video/mp4" />
+    </video>
+  );
+}
 
 export default function Hero() {
-  const base = import.meta.env.BASE_URL;
   return (
-    <header className="hero" id="top">
-      <video
-        className="hero__video"
-        src={`${base}hero.mp4`}
-        poster={`${base}hero-poster.jpg`}
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      />
-      <div className="hero__overlay" />
-
-      <div className="wrap hero__content">
-        <p className="badge"><span className="badge__dot" />{profile.badge}</p>
-        <h1 className="hero__title">
-          {profile.headline.map((line) => (
-            <span key={line}>{line}</span>
+    <header id="top" className="intro">
+      <HeroVideo />
+      <div className="intro__overlay" />
+      <div className="wrap intro__content">
+        <p className="mono label">{intro.label}</p>
+        <h1 className="intro__headline">{intro.headline}</h1>
+        <p className="intro__text">{intro.text}</p>
+        <ul className="focus">
+          {intro.focus.map((f, i) => (
+            <li key={f}><span className="mono">0{i + 1}</span>{f}</li>
           ))}
-        </h1>
-        <p className="hero__lead">{profile.intro}</p>
-        <div className="btns">
-          <a href="#projects" className="btn btn--primary">See My Work</a>
-        </div>
+        </ul>
+        <a href="#work" className="mono cta">[ {intro.cta} ]</a>
       </div>
-
-      <a href="#about" className="hero__scroll" aria-label="Scroll down"><span /></a>
     </header>
   );
 }

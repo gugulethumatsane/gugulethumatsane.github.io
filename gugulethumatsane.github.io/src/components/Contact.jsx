@@ -1,29 +1,44 @@
+import { useState } from "react";
+import Section from "./Section.jsx";
 import { profile } from "../data.js";
 
-export default function Contact() {
-  return (
-    <section id="contact" className="section contact">
-      <div className="wrap">
-        <p className="eyebrow eyebrow--center">Contact</p>
-        <h2 className="contact__title">Let's build something.</h2>
-        <p className="contact__lead">
-          I'm open to junior and entry-level roles, internships and freelance projects. The fastest way to reach me is email.
-        </p>
-        <div className="btns btns--center">
-          <a href={`mailto:${profile.email}`} className="btn btn--primary">Email Me</a>
-          <a href={profile.github} className="btn btn--ghost" target="_blank" rel="noreferrer">GitHub</a>
-          <a href={profile.linkedin} className="btn btn--ghost" target="_blank" rel="noreferrer">LinkedIn</a>
-        </div>
-        <p className="badge badge--center"><span className="badge__dot" />Available · based in {profile.location}</p>
+// Email: opens Gmail on computers, the mail app on phones
+function useEmailLink() {
+  const subject = encodeURIComponent("Hello from your portfolio");
+  const mailto = `mailto:${profile.email}?subject=${subject}`;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}&su=${subject}`;
+  const onClick = (e) => {
+    if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      e.preventDefault();
+      window.open(gmail, "_blank", "noopener");
+    }
+  };
+  return { href: mailto, onClick };
+}
 
-        <a href={profile.blacktech} className="biz" target="_blank" rel="noreferrer">
-          <div>
-            <div className="biz__name">BL∧CKTECH</div>
-            <div className="biz__sub">My business: see what we do</div>
-          </div>
-          <span className="biz__arrow">→</span>
-        </a>
+export default function Contact() {
+  const email = useEmailLink();
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch { /* clipboard blocked: the address is still visible */ }
+  };
+
+  return (
+    <Section id="contact" num="05" title="CONTACT">
+      <p className="contact__lead">Let's build something.</p>
+      <div className="contact__links">
+        <a {...email}>Email <span>↗</span></a>
+        <a href={profile.github} target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
       </div>
-    </section>
+      <div className="contact__details mono">
+        <button onClick={copyEmail}>{profile.email} · {copied ? "COPIED ✓" : "COPY"}</button>
+        <a href={`https://wa.me/${profile.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">{profile.phone} · WHATSAPP</a>
+      </div>
+    </Section>
   );
 }

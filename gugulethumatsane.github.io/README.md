@@ -1,10 +1,10 @@
 <h1 align="center">Gugulethu Matsane · Portfolio</h1>
 
-<p align="center"><i>I turn data into insight, and insight into web apps people use.</i></p>
+<p align="center"><i>I turn messy data into clear decisions.</i></p>
 
 <p align="center">
-Data scientist and web developer based in Johannesburg, South Africa 🇿🇦<br>
-<b>Founder of BL∧CKTECH and Co-Founder of Wigify</b>
+Data analyst based in Johannesburg, South Africa 🇿🇦<br>
+<b>Builder of Wigify, a full-stack wig marketplace</b>
 </p>
 
 <p align="center">
@@ -31,8 +31,8 @@ I work across two skill sets in one workflow. I clean, analyse and model data, t
 
 | Area | Tools |
 |---|---|
-| **Data Science** | Python · pandas · NumPy · SQL · Matplotlib · Machine Learning |
-| **Web Development** | HTML & CSS · JavaScript · React · REST APIs · Git & GitHub · Deployment & responsive design |
+| **Data Analysis** | SQL · Python · pandas · NumPy · Excel · Matplotlib · Data Cleaning · Data Visualisation |
+| **Web Development** | React · JavaScript · HTML & CSS · Tailwind CSS · Node.js · Express · MongoDB · REST APIs · Git & GitHub |
 | **CRM & Tools** | Salesforce · Excel |
 
 <h2 align="center">Contact</h2>
@@ -40,7 +40,6 @@ I work across two skill sets in one workflow. I clean, analyse and model data, t
 - 📧 **Email:** [nonhlanhlagugulethu14@gmail.com](mailto:nonhlanhlagugulethu14@gmail.com)
 - 💼 **LinkedIn:** [linkedin.com/in/gugulethu-matsane](https://linkedin.com/in/gugulethu-matsane)
 - 🐙 **GitHub:** [@gugulethumatsane](https://github.com/gugulethumatsane)
-- 🏢 **Business:** BL∧CKTECH
 
 ---
 

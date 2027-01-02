@@ -1,56 +1,84 @@
-import { useState } from "react";
-import { projects } from "../data.js";
+import Section from "./Section.jsx";
+import { caseStudies, otherWork } from "../data.js";
 
-const filters = [
-  { key: "all", label: "All" },
-  { key: "ds", label: "DS" },
-  { key: "web", label: "Web Dev" },
-  { key: "both", label: "DS + Web Dev" },
+const steps = [
+  ["problem", "The problem"],
+  ["data", "The data"],
+  ["approach", "What I did"],
+  ["result", "The result"],
 ];
 
-const typeLabel = { ds: "Data Science", web: "Web Dev", both: "DS + Web Dev" };
-
-export default function Projects() {
-  const [active, setActive] = useState("all");
-
-  // "DS" and "Web Dev" also include combined projects
-  const shown = projects.filter(
-    (p) => active === "all" || p.type === active || (p.type === "both" && active !== "both")
-  );
-
+function CaseStudy({ cs, index }) {
   return (
-    <section id="projects" className="section">
-      <div className="wrap">
-        <p className="eyebrow">Projects</p>
-        <h2 className="section__title">Selected projects</h2>
-
-        <div className="filters">
-          {filters.map((f) => (
-            <button
-              key={f.key}
-              className={`filter ${active === f.key ? "is-active" : ""}`}
-              onClick={() => setActive(f.key)}
-            >
-              {f.label}
-            </button>
-          ))}
+    <article className="case">
+      <div className="case__head">
+        <div className="case__image">
+          {cs.image
+            ? <img src={cs.image} alt={cs.title} onError={(e) => { e.currentTarget.style.display = "none"; }} />
+            : <span className="mono">[ add screenshot or chart ]</span>}
+          <span className="case__num mono">CASE {String(index + 1).padStart(2, "0")}</span>
         </div>
-
-        <div className="grid">
-          {shown.map((p, i) => (
-            <article className="card project" key={p.title + i}>
-              <p className="project__type"><span className="badge__dot" />{typeLabel[p.type]}</p>
-              <h3 className="card__title">{p.title}</h3>
-              <p className="project__desc">{p.description}</p>
-              <p className="stack">{p.stack.join(" · ")}</p>
-              <div className="project__links">
-                {p.code && <a href={p.code} target="_blank" rel="noreferrer">Code →</a>}
-                {p.demo && <a href={p.demo} target="_blank" rel="noreferrer">Live demo →</a>}
-              </div>
-            </article>
-          ))}
+        <div className="case__intro">
+          <p className="mono label">{cs.tag}</p>
+          <h3>{cs.title}</h3>
+          <p className="case__summary">{cs.summary}</p>
+          <p className="mono case__tools">{cs.tools.join(" · ")}</p>
+          {cs.links?.length > 0 && (
+            <div className="case__links">
+              {cs.links.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="mono">{l.label} ↗</a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-    </section>
+
+      <div className="case__steps">
+        {steps.map(([key, label], i) => (
+          <div className="case__step" key={key}>
+            <p className="mono case__step-label"><span>0{i + 1}</span> {label}</p>
+            <p>{cs[key]}</p>
+          </div>
+        ))}
+      </div>
+
+      {cs.stack?.length > 0 && (
+        <div className="case__stack">
+          <p className="mono case__step-label"><span>05</span> Tech stack</p>
+          <dl>
+            {cs.stack.map((row) => (
+              <div className="case__stack-row" key={row.layer}>
+                <dt className="mono">{row.layer}</dt>
+                <dd>{row.items.join(" · ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function Projects() {
+  return (
+    <Section id="work" num="02" title="CASE STUDIES">
+      {caseStudies.map((cs, i) => <CaseStudy cs={cs} index={i} key={cs.title} />)}
+
+      {otherWork?.length > 0 && (
+        <div className="also">
+          <p className="mono also__label">ALSO BUILT</p>
+          {otherWork.map((w) => {
+            const Tag = w.link ? "a" : "div";
+            return (
+              <Tag key={w.title} className="also__item"
+                {...(w.link ? { href: w.link, target: "_blank", rel: "noreferrer" } : {})}>
+                <span className="also__title">{w.title}</span>
+                <span className="mono also__meta">{w.meta.join(" · ")}</span>
+              </Tag>
+            );
+          })}
+        </div>
+      )}
+    </Section>
   );
 }

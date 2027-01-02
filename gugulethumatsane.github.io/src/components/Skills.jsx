@@ -1,28 +1,24 @@
+import Section from "./Section.jsx";
 import { skills } from "../data.js";
 
 export default function Skills() {
   return (
-    <section id="skills" className="section">
-      <div className="wrap">
-        <p className="eyebrow">Skills</p>
-        <h2 className="section__title">What I work with</h2>
-
-        <div className="core">
-          <span className="core__label">Core stack</span>
-          {skills.core.map((s) => <span className="core__pill" key={s}>{s}</span>)}
-        </div>
-
-        <div className="skills">
-          {skills.groups.map((g) => (
-            <div className="card" key={g.title}>
-              <h3 className="card__title">{g.title}</h3>
-              <div className="chips">
-                {g.items.map((item) => <span className="chip" key={item}>{item}</span>)}
-              </div>
-            </div>
-          ))}
-        </div>
+    <Section id="skills" num="03" title="SKILLS">
+      <div className="skillgroups">
+        {skills.groups.map((g, i) => (
+          <div className="skillgroup" key={g.title}>
+            <h3><span className="mono">0{i + 1}</span>{g.title}</h3>
+            <ul>
+              {g.items.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+      {skills.learning?.length > 0 && (
+        <p className="learning mono">
+          <span>CURRENTLY DEEPENING →</span> {skills.learning.join(" · ")}
+        </p>
+      )}
+    </Section>
   );
 }
