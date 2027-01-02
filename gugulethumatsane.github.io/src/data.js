@@ -1,10 +1,3 @@
-// ============================================================
-//  EDIT YOUR CONTENT HERE. Every section of the site reads from this file.
-//  Tip: each piece of text must stay on ONE line inside its "quotes".
-//  For a new paragraph, add a new "..." item to the list instead of pressing Enter.
-//  Anything in [square brackets] is a placeholder to replace with your real details.
-// ============================================================
-
 export const profile = {
   name: "Gugulethu Matsane",
   wordmark: "GUGULETHU.",
@@ -42,12 +35,6 @@ export const about = {
   ],
 };
 
-// ------------------------------------------------------------
-//  CASE STUDIES: shown in "02 / CASE STUDIES"
-//  Each one follows: problem → data → what I did → result.
-//  image: upload a screenshot or chart to the /public folder, e.g. "/wigify.png"
-//  links: leave out any you don't have yet.
-// ------------------------------------------------------------
 export const caseStudies = [
   {
     tag: "BIGGEST PROJECT · FULL-STACK · 1+ YEAR",
@@ -127,7 +114,6 @@ export const caseStudies = [
   },
 ];
 
-// Smaller builds, shown under the case studies as "Also built"
 export const otherWork = [
   { title: "FoodGo", meta: ["Web application", "React", "Firebase"], link: "" },
 ];
@@ -141,7 +127,6 @@ export const skills = {
   learning: ["Advanced SQL", "Power BI", "Statistics"],
 };
 
-// Experience & education, shown in "04 / EXPERIENCE & EDUCATION"
 export const experience = [
   {
     period: "1+ year · Ongoing",
