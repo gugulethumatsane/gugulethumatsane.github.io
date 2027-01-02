@@ -72,6 +72,20 @@ export const caseStudies = [
     links: [{ label: "Live site", url: "https://gugulethumatsane.github.io/Wigs/" }], // change to https://www.wigify.com when your domain is live
   },
   {
+    tag: "RESEARCH PROJECT · UWC · MAY – NOV 2026",
+    title: "Measuring a faint signal in real radio-telescope data",
+    summary: "Third-year physics research: estimating the 21cm power spectrum from public MeerKLASS data (MeerKAT telescope) and testing how noise, masking, resolution and contamination change the result.",
+    image: "/meerklass-map.png",
+    problem: "The cosmological signal in 21cm intensity maps is faint and buried under instrument noise and much brighter foreground emission. The question was how reliably it can be measured, and which processing steps change the answer.",
+    data: "The first public MeerKLASS data release from the MeerKAT telescope (2019): a 3D brightness-temperature cube of 133 × 41 sky pixels × 250 frequency channels (970.9–1023.0 MHz, redshift 0.39–0.46), plus a hit map and a survey mask.",
+    approach: "Adapted the open-source MeerPower pipeline in Python: validated each step, compared full vs. masked sky, smoothed the maps with different beam widths, removed foregrounds with PCA, estimated signal loss with a transfer function from simulations, and compared measured noise with the theoretical prediction. Supervised by the UWC Physics Department; individual proposal and report, paired presentation.",
+    result: "Before cleaning, the measured power sat several orders of magnitude above the HI model, showing the map is dominated by foregrounds and noise. At one key scale, noise alone was 1.3× the expected signal (4.5× by the theoretical estimate), so that scale is noise-dominated. Foreground cleaning kept only 34–94% of the signal depending on scale, and the survey mask changed the result, so both must be corrected for.",
+    tools: ["Python", "NumPy", "SciPy", "Astropy", "Matplotlib", "PCA"],
+    links: [
+      { label: "Code", url: "https://github.com/gugulethumatsane/Final-year-Physics-Research" },
+    ],
+  },
+  {
     tag: "WORK EXPERIENCE · AfAS / SAAO",
     title: "CRM data quality in Salesforce",
     summary: "Turning a messy stakeholder database into reliable records the team could trust and report on.",
